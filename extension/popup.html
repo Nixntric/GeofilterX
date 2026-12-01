@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>GeofilterX</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span>Geofilter<b>X</b></span>
+    </div>
+    <div id="pageStatus" class="status"></div>
+    <label class="switch" title="Turn filtering on or off">
+      <span id="switchLabel">On</span>
+      <input type="checkbox" id="enabled" />
+      <span class="track"><span class="thumb"></span></span>
+    </label>
+  </header>
+
+  <main id="stage">
+    <svg id="wings" aria-hidden="true"></svg>
+
+    <section class="wing" id="wing-white" data-list="whitelist">
+      <div class="wing-head">
+        <h2>Whitelist</h2><span class="count"></span>
+      </div>
+      <p class="hint">Only show posts from these places</p>
+      <div class="adder">
+        <input type="text" placeholder="+ Add region or country" autocomplete="off" spellcheck="false" />
+        <ul class="suggest" hidden></ul>
+      </div>
+      <ul class="entries"></ul>
+      <p class="empty">Empty: posts from everywhere are allowed.</p>
+    </section>
+
+    <div id="globeWrap">
+      <canvas id="globe"></canvas>
+      <div id="tip" hidden></div>
+      <div id="pop" hidden></div>
+    </div>
+
+    <section class="wing" id="wing-black" data-list="blacklist">
+      <div class="wing-head">
+        <h2>Blacklist</h2><span class="count"></span>
+      </div>
+      <p class="hint">Always hide posts from these places</p>
+      <div class="adder">
+        <input type="text" placeholder="+ Add region or country" autocomplete="off" spellcheck="false" />
+        <ul class="suggest" hidden></ul>
+      </div>
+      <ul class="entries"></ul>
+      <p class="empty">Nothing blocked.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div id="stats"></div>
+    <div class="opts">
+      <label><input type="checkbox" id="useSelfReported" /> Use profile location when X doesn't say</label>
+      <label><input type="checkbox" id="hideUnknown" /> Hide unknown accounts while whitelisting</label>
+    </div>
+  </footer>
+
+  <script src="lib/geo.js"></script>
+  <script src="data/world.js"></script>
+  <script src="regions.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
